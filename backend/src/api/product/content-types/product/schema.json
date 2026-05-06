@@ -1,0 +1,61 @@
+{
+  "kind": "collectionType",
+  "collectionName": "products",
+  "info": {
+    "singularName": "product",
+    "pluralName": "products",
+    "displayName": "Product"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "priceCents": {
+      "type": "decimal"
+    },
+    "productType": {
+      "type": "enumeration",
+      "enum": [
+        "universal",
+        "personalized_card"
+      ]
+    },
+    "imageUrl": {
+      "type": "string"
+    },
+    "displayImageUrl": {
+      "type": "string"
+    },
+    "printImageUrl": {
+      "type": "string"
+    },
+    "userId": {
+      "type": "string"
+    },
+    "ravesonaId": {
+      "type": "string"
+    },
+    "season": {
+      "type": "integer"
+    },
+    "cardName": {
+      "type": "string"
+    },
+    "publicSlug": {
+      "type": "string"
+    },
+    "finalized": {
+      "type": "boolean"
+    },
+    "active": {
+      "type": "boolean"
+    }
+  }
+}

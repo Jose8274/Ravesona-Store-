@@ -1,0 +1,50 @@
+{
+  "kind": "collectionType",
+  "collectionName": "orders",
+  "info": {
+    "singularName": "order",
+    "pluralName": "orders",
+    "displayName": "Order"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "userId": {
+      "type": "string"
+    },
+    "ravesonaId": {
+      "type": "string"
+    },
+    "season": {
+      "type": "integer"
+    },
+    "cardName": {
+      "type": "string"
+    },
+    "stripeSessionId": {
+      "type": "string"
+    },
+    "orderStatus": {
+      "type": "enumeration",
+      "enum": [
+        "pending",
+        "paid",
+        "failed"
+      ]
+    },
+    "totalCents": {
+      "type": "decimal"
+    },
+    "purchaseTimestamp": {
+      "type": "datetime"
+    },
+    "snapshotDisplayImageUrl": {
+      "type": "string"
+    },
+    "snapshotPrintImageUrl": {
+      "type": "string"
+    }
+  }
+}

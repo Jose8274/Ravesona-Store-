@@ -19,8 +19,10 @@ function App() {
 }
 
 function StoreApp() {
-  const [products, setProducts] = useState([]);
-  const [orders, setOrders] = useState([]);
+ const [products, setProducts] = useState([]);
+const [orders, setOrders] = useState([]);
+const [tokenStatus, setTokenStatus] = useState("");
+const [authStatus, setAuthStatus] = useState("demo");
 
   const [cart, setCart] = useState(() => {
     const savedCart = localStorage.getItem("ravesonaCart");
@@ -33,21 +35,78 @@ function StoreApp() {
   });
 
   // Demo logged-in user from game.ravesona.com
-  const currentUserId = "user_123";
+const demoUsers = [
+  {
+    id: "user_123",
+    name: "Jose / user_123",
+  },
+  {
+    id: "user_456",
+    name: "John Hardy / user_456",
+  },
+];
 
+const [currentUserId, setCurrentUserId] = useState(() => {
+  return localStorage.getItem("ravesonaCurrentUserId") || "user_123";
+});
+
+const currentUser = demoUsers.find((user) => user.id === currentUserId);
   useEffect(() => {
     localStorage.setItem("ravesonaCart", JSON.stringify(cart));
   }, [cart]);
+useEffect(() => {
+  const params = new URLSearchParams(window.location.search);
+  const token = params.get("token");
+
+  if (!token) {
+    return;
+  }
+
+  async function verifyHandoffToken() {
+    try {
+      setTokenStatus("Checking login handoff...");
+
+      const res = await fetch(`${API_URL}/api/auth-handoff/verify`, {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.valid) {
+        setTokenStatus("Invalid or expired handoff token.");
+        return;
+      }
+
+      setCurrentUserId(data.userId);
+
+      setCart([]);
+      setWishlist([]);
+      localStorage.removeItem("ravesonaCart");
+      localStorage.removeItem("ravesonaWishlist");
+
+      setTokenStatus(`Viewing store as ${data.name || data.userId}`);
+    } catch (error) {
+      console.error("Token verification failed:", error);
+      setTokenStatus("Could not verify handoff token.");
+    }
+  }
+
+  verifyHandoffToken();
+}, []);
 
   useEffect(() => {
     localStorage.setItem("ravesonaWishlist", JSON.stringify(wishlist));
   }, [wishlist]);
-
+useEffect(() => {
+  localStorage.setItem("ravesonaCurrentUserId", currentUserId);
+}, [currentUserId]);
   useEffect(() => {
-    fetchProducts();
-    fetchOrders();
-  }, []);
-
+  fetchProducts();
+  fetchOrders();
+}, [currentUserId]);
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const success = params.get("success");
@@ -175,7 +234,14 @@ function StoreApp() {
     );
   }
 
-  async function handleCheckout() {
+function switchUser(newUserId) {
+  setCurrentUserId(newUserId);
+  setCart([]);
+  setWishlist([]);
+  localStorage.removeItem("ravesonaCart");
+  localStorage.removeItem("ravesonaWishlist");
+}
+async function handleCheckout() {
     try {
       if (cart.length === 0) {
         alert("Your cart is empty.");
@@ -217,9 +283,15 @@ function StoreApp() {
   return (
     <div className="store-shell">
       <BannerMessages />
-
-      <Navbar cartCount={cartCount} wishlistCount={wishlist.length} />
-
+<Navbar
+  cartCount={cartCount}
+  wishlistCount={wishlist.length}
+  demoUsers={demoUsers}
+  currentUserId={currentUserId}
+  currentUser={currentUser}
+  switchUser={switchUser}
+  tokenStatus={tokenStatus}
+/>
       <Routes>
        <Route
   path="/"

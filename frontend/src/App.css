@@ -1192,3 +1192,156 @@ button {
   transform: translateY(-1px);
   box-shadow: 0 0 24px rgba(138, 92, 255, 0.5);
 }
+.token-status {
+  color: #9be7ff;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(89, 215, 255, 0.25);
+  background: rgba(89, 215, 255, 0.08);
+}
+
+/* =========================
+   UNAUTHORIZED TOKEN PAGE
+========================= */
+
+.unauthorized-page {
+  min-height: 100vh;
+  padding: 48px 36px;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at top left, rgba(145, 90, 255, 0.25), transparent 30%),
+    radial-gradient(circle at top right, rgba(125, 255, 70, 0.12), transparent 24%),
+    linear-gradient(180deg, #070413 0%, #090515 45%, #05040d 100%);
+}
+
+.unauthorized-hero {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.unauthorized-brand span {
+  display: block;
+  font-size: clamp(34px, 6vw, 58px);
+  font-weight: 900;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+}
+
+.unauthorized-brand p {
+  margin: 16px 0 28px;
+  color: #d6d2e8;
+  font-size: clamp(20px, 3vw, 30px);
+  line-height: 1.4;
+}
+
+.private-pill {
+  display: inline-flex;
+  padding: 22px 34px;
+  border-radius: 999px;
+  color: #d8d2e8;
+  font-size: 24px;
+  border: 1px solid rgba(190, 170, 255, 0.26);
+  background: rgba(255, 255, 255, 0.06);
+  margin-bottom: 52px;
+}
+
+.unauthorized-card {
+  border-radius: 36px;
+  padding: 58px 56px;
+  border: 1px solid rgba(180, 165, 230, 0.28);
+  background: linear-gradient(180deg, rgba(18, 13, 38, 0.96), rgba(20, 14, 40, 0.96));
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+}
+
+.unauthorized-tag {
+  display: block;
+  margin-bottom: 26px;
+  color: #a6ff64;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+}
+
+.unauthorized-card h1 {
+  margin: 0 0 34px;
+  max-width: 840px;
+  font-size: clamp(46px, 8vw, 82px);
+  line-height: 1.04;
+  color: #ffffff;
+}
+
+.unauthorized-message {
+  max-width: 820px;
+  margin: 0 0 44px;
+  color: #d8d2e8;
+  font-size: clamp(26px, 4vw, 40px);
+  line-height: 1.55;
+}
+
+.unauthorized-warning {
+  padding: 32px 38px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 105, 150, 0.42);
+  background: rgba(92, 20, 54, 0.28);
+  color: #ffe1eb;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.45;
+  margin-bottom: 44px;
+}
+
+.unauthorized-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.unauthorized-primary-btn,
+.unauthorized-secondary-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 92px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 900;
+}
+
+.unauthorized-primary-btn {
+  color: #111111;
+  background: linear-gradient(135deg, #a6ff47, #ffffff);
+}
+
+.unauthorized-secondary-btn {
+  color: #ffffff;
+  border: 1px solid rgba(190, 170, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.unauthorized-footer {
+  margin: 44px auto 0;
+  max-width: 760px;
+  text-align: center;
+  color: #b8b2c8;
+  font-size: 24px;
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .unauthorized-page {
+    padding: 32px 20px;
+  }
+
+  .unauthorized-card {
+    padding: 38px 28px;
+  }
+
+  .private-pill {
+    font-size: 18px;
+    padding: 16px 22px;
+    margin-bottom: 34px;
+  }
+}
